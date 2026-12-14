@@ -1,0 +1,543 @@
+
+/* ========================================
+   MOTATECH - IDENTIDADE VISUAL
+======================================== */
+
+:root {
+    --fundo: #0f172a;
+    --cartao: #111827;
+    --elemento: #1e293b;
+    --borda: #334155;
+    --texto: #f8fafc;
+    --texto-secundario: #94a3b8;
+    --destaque: #38bdf8;
+    --destaque-hover: #0ea5e9;
+    --perigo: #ef4444;
+}
+
+/* ========================================
+   CONFIGURAÇÕES GERAIS
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: Arial, sans-serif;
+    transition: background .3s, color .3s;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    color: var(--destaque);
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: var(--texto-secundario);
+    margin-top: 0;
+}
+
+main {
+    width: 100%;
+    max-width: 700px;
+    margin: auto;
+}
+
+section {
+    background: var(--cartao);
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid var(--borda);
+}
+
+h2 {
+    margin-top: 0;
+}
+
+
+/* ========================================
+   BOTÕES GERAIS
+======================================== */
+
+button {
+    font-family: inherit;
+    transition: background .3s, transform .2s;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--destaque);
+    outline-offset: 3px;
+}
+
+
+/* ========================================
+   ADICIONAR TAREFAS
+======================================== */
+
+.adicionar-tarefa {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.adicionar-tarefa input[type="text"] {
+    flex: 1 1 180px;
+    min-width: 0;
+}
+
+.adicionar-tarefa input,
+.adicionar-tarefa select {
+    padding: 12px;
+    border: 1px solid var(--borda);
+    border-radius: 6px;
+    background: var(--elemento);
+    color: var(--texto);
+    font-size: 14px;
+}
+
+.adicionar-tarefa input[type="date"] {
+    min-width: 130px;
+}
+
+.adicionar-tarefa button {
+    background: var(--destaque);
+    color: #0f172a;
+    border: none;
+    padding: 12px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.adicionar-tarefa button:hover {
+    background: var(--destaque-hover);
+}
+
+
+/* ========================================
+   BOTÃO DE TEMA
+======================================== */
+
+#tema {
+    background: var(--elemento);
+    color: var(--texto);
+    border: 1px solid var(--borda);
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#tema:hover {
+    background: #475569;
+}
+
+
+/* ========================================
+   FILTROS
+======================================== */
+
+.filtros {
+    display: flex;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.filtros button {
+    flex: 1;
+    padding: 10px 5px;
+    border: none;
+    border-radius: 7px;
+    background: var(--elemento);
+    color: var(--texto);
+    cursor: pointer;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.filtros button:hover {
+    background: #475569;
+}
+
+.filtros button.ativo {
+    background: var(--destaque);
+    color: #0f172a;
+    font-weight: bold;
+}
+
+
+/* ========================================
+   PESQUISA
+======================================== */
+
+.pesquisa {
+    margin-top: 15px;
+}
+
+.pesquisa input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    background: var(--elemento);
+    color: var(--texto);
+    font-size: 14px;
+    outline: none;
+}
+
+.pesquisa input:focus {
+    border-color: var(--destaque);
+}
+
+.pesquisa input::placeholder {
+    color: var(--texto-secundario);
+}
+
+
+/* ========================================
+   LISTA DE TAREFAS
+======================================== */
+
+ul {
+    list-style: none;
+    margin-top: 20px;
+    padding: 0;
+}
+
+ul li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    background: var(--elemento);
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    color: var(--texto);
+    border: 1px solid var(--borda);
+}
+
+.tarefa-item {
+    min-width: 0;
+}
+
+.tarefa-texto {
+    flex: 1 1 150px;
+    min-width: 100px;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+.tarefa-texto.concluida {
+    text-decoration: line-through;
+    opacity: .5;
+}
+
+
+/* ========================================
+   PRAZOS
+======================================== */
+
+.prazo {
+    flex: 1 1 100%;
+    display: block;
+    font-size: 12px;
+    color: var(--texto-secundario);
+    margin: 4px 0;
+}
+
+.prazo.atrasada {
+    color: #f87171;
+    font-weight: bold;
+}
+
+.prazo.prazo-concluido {
+    color: #22c55e;
+}
+
+
+/* ========================================
+   PRIORIDADES
+======================================== */
+
+.prioridade {
+    font-size: 11px;
+    font-weight: bold;
+    padding: 5px 8px;
+    border-radius: 5px;
+}
+
+.prioridade.alta {
+    background: #7f1d1d;
+    color: #fecaca;
+}
+
+.prioridade.media {
+    background: #78350f;
+    color: #fde68a;
+}
+
+.prioridade.baixa {
+    background: #14532d;
+    color: #bbf7d0;
+}
+
+.alterar-prioridade {
+    padding: 7px;
+    border: 1px solid var(--borda);
+    border-radius: 5px;
+    background: var(--fundo);
+    color: var(--texto);
+    font-size: 12px;
+    cursor: pointer;
+    max-width: 90px;
+}
+
+
+/* ========================================
+   BOTÕES DAS TAREFAS
+======================================== */
+
+ul li button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 5px;
+    background: var(--perigo);
+    color: white;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+ul li button:hover {
+    background: #dc2626;
+}
+
+ul li button.editar {
+    background: #0ea5e9;
+}
+
+ul li button.editar:hover {
+    background: #0284c7;
+}
+
+
+/* ========================================
+   CONTADORES
+======================================== */
+
+.contador {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.contador p {
+    background: var(--elemento);
+    padding: 12px 5px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 13px;
+    margin: 0;
+}
+
+.contador span {
+    display: block;
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 5px;
+    color: var(--destaque);
+}
+
+
+/* ========================================
+   TECNOLOGIAS
+======================================== */
+
+.tecnologias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 25px;
+}
+
+.tecnologias span {
+    background: var(--fundo);
+    color: var(--destaque);
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+
+/* ========================================
+   LINKS DOS PROJETOS
+======================================== */
+
+.projeto-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.botao-projeto {
+    background: var(--destaque);
+    color: #0f172a;
+    padding: 10px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.botao-projeto:hover {
+    background: var(--destaque-hover);
+}
+
+.github-projeto {
+    color: var(--destaque);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.github-projeto:hover {
+    text-decoration: underline;
+}
+
+
+/* ========================================
+   MODO CLARO
+======================================== */
+
+body.modo-claro {
+    --fundo: #f1f5f9;
+    --cartao: #ffffff;
+    --elemento: #e2e8f0;
+    --borda: #cbd5e1;
+    --texto: #0f172a;
+    --texto-secundario: #64748b;
+    --destaque: #0284c7;
+    --destaque-hover: #0369a1;
+    --perigo: #ef4444;
+}
+
+body.modo-claro #tema {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+body.modo-claro .filtros button.ativo {
+    background: #0284c7;
+    color: white;
+}
+
+body.modo-claro .adicionar-tarefa button {
+    color: white;
+}
+
+
+/* ========================================
+   RESPONSIVIDADE - TABLETS E CELULARES
+======================================== */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 12px;
+    }
+
+    header h1 {
+        font-size: 27px;
+    }
+
+    section {
+        padding: 16px;
+    }
+
+    .adicionar-tarefa {
+        flex-direction: column;
+    }
+
+    .adicionar-tarefa input,
+    .adicionar-tarefa select,
+    .adicionar-tarefa button {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .filtros {
+        gap: 5px;
+    }
+
+    .filtros button {
+        font-size: 12px;
+        padding: 10px 3px;
+    }
+
+    ul li {
+        gap: 8px;
+        padding: 12px;
+    }
+
+    .tarefa-texto {
+        flex-basis: 100%;
+    }
+
+    .contador {
+        gap: 6px;
+    }
+
+    .contador p {
+        font-size: 11px;
+        padding: 10px 3px;
+    }
+
+    .contador span {
+        font-size: 20px;
+    }
+
+}
+
+
+/* ========================================
+   RESPONSIVIDADE - CELULARES PEQUENOS
+======================================== */
+
+@media (max-width: 380px) {
+
+    .filtros button {
+        font-size: 10px;
+    }
+
+    .contador {
+        gap: 4px;
+    }
+
+    .contador p {
+        font-size: 10px;
+    }
+
+    .contador span {
+        font-size: 18px;
+    }
+
+    ul li button {
+        padding: 7px 9px;
+        font-size: 12px;
+    }
+
+}

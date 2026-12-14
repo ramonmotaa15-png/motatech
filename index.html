@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="MotaTech - Aplicação de gerenciamento de tarefas.">
+
+    <title>MotaTech | Lista de Tarefas</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>MotaTech</h1>
+        <p>Minha Lista de Tarefas</p>
+        <button id="tema">☀️ Modo claro</button>
+    </header>
+
+    <main>
+        <section>
+
+            <h2>Minhas tarefas</h2>
+
+            <!-- Adicionar tarefa -->
+            <div class="adicionar-tarefa">
+
+                <input
+                    type="text"
+                    id="novaTarefa"
+                    placeholder="Digite uma tarefa..."
+                >
+
+                <select id="prioridade">
+                    <option value="baixa">Baixa</option>
+                    <option value="media" selected>Média</option>
+                    <option value="alta">Alta</option>
+                </select>
+
+                <input
+                    type="date"
+                    id="dataVencimento"
+                    title="Data de vencimento"
+                >
+
+                <button id="adicionar">Adicionar</button>
+
+            </div>
+
+            <!-- Filtros -->
+            <div class="filtros">
+                <button id="filtroTodas">Todas</button>
+                <button id="filtroPendentes">Pendentes</button>
+                <button id="filtroConcluidas">Concluídas</button>
+            </div>
+
+            <!-- Pesquisa -->
+            <div class="pesquisa">
+                <input
+                    type="text"
+                    id="pesquisar"
+                    placeholder="🔍 Pesquisar tarefa..."
+                >
+            </div>
+
+            <!-- Lista -->
+            <ul></ul>
+
+            <!-- Contadores -->
+            <div class="contador">
+
+                <p>
+                    📋 Total:
+                    <span id="total">0</span>
+                </p>
+
+                <p>
+                    ✅ Concluídas:
+                    <span id="concluidas">0</span>
+                </p>
+
+                <p>
+                    ⏳ Pendentes:
+                    <span id="pendentes">0</span>
+                </p>
+
+            </div>
+
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
